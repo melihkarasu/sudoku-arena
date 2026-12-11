@@ -38,15 +38,15 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" onclick="openLeaderboardModal()" class="vibe-btn vibe-btn-sm vibe-btn-secondary">
+          <button type="button" data-vibe-onclick="openLeaderboardModal" class="vibe-btn vibe-btn-sm vibe-btn-secondary">
             <svg class="w-4 h-4 text-mistral-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
             <span>Liderlik Tablosu</span>
           </button>
-          <button type="button" onclick="openStatsModal()" class="vibe-btn vibe-btn-sm vibe-btn-secondary">
+          <button type="button" data-vibe-onclick="openStatsModal" class="vibe-btn vibe-btn-sm vibe-btn-secondary">
             <svg class="w-4 h-4 text-mistral-slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             <span>İstatistikler</span>
           </button>
-          <button type="button" onclick="shareGameLink()" class="vibe-btn vibe-btn-sm vibe-btn-secondary !text-mistral-orange" title="Aynı bulmaca linkini kopyala">
+          <button type="button" data-vibe-onclick="shareGameLink" class="vibe-btn vibe-btn-sm vibe-btn-secondary !text-mistral-orange" title="Aynı bulmaca linkini kopyala">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span>Paylaş</span>
           </button>
@@ -68,11 +68,11 @@
             </div>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
-            <button type="button" onclick="resumeSavedGame()" class="vibe-btn vibe-btn-sm vibe-btn-primary">
+            <button type="button" data-vibe-onclick="resumeSavedGame" class="vibe-btn vibe-btn-sm vibe-btn-primary">
               <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
               <span>Devam Et</span>
             </button>
-            <button type="button" onclick="deleteSavedGame()" class="vibe-btn vibe-btn-sm vibe-btn-secondary !text-rose-700" title="Önceki oyunu hafızadan tamamen sil">
+            <button type="button" data-vibe-onclick="deleteSavedGame" class="vibe-btn vibe-btn-sm vibe-btn-secondary !text-rose-700" title="Önceki oyunu hafızadan tamamen sil">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
               <span>Oyunu Sil</span>
             </button>
@@ -106,22 +106,22 @@
                 </p>
                 
                 <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" onclick="selectLobbyDifficulty('easy')" id="lobby-diff-easy" class="px-3 py-2 rounded-xl text-xs font-bold transition bg-white border border-mistral-hairline text-mistral-ink hover:bg-mistral-cream flex items-center gap-1.5 justify-center">
+                  <button type="button" data-vibe-onclick="selectLobbyDifficulty|s:ZWFzeQ==" id="lobby-diff-easy" class="px-3 py-2 rounded-xl text-xs font-bold transition bg-white border border-mistral-hairline text-mistral-ink hover:bg-mistral-cream flex items-center gap-1.5 justify-center">
                     <span>Kolay</span>
                   </button>
-                  <button type="button" onclick="selectLobbyDifficulty('medium')" id="lobby-diff-medium" class="px-3 py-2 rounded-xl text-xs font-bold transition bg-stone-900 text-white border border-stone-900 shadow-sm flex items-center gap-1.5 justify-center">
+                  <button type="button" data-vibe-onclick="selectLobbyDifficulty|s:bWVkaXVt" id="lobby-diff-medium" class="px-3 py-2 rounded-xl text-xs font-bold transition bg-stone-900 text-white border border-stone-900 shadow-sm flex items-center gap-1.5 justify-center">
                     <span>Orta</span>
                   </button>
-                  <button type="button" onclick="selectLobbyDifficulty('hard')" id="lobby-diff-hard" class="px-3 py-2 rounded-xl text-xs font-bold transition bg-white border border-mistral-hairline text-mistral-ink hover:bg-mistral-cream flex items-center gap-1.5 justify-center">
+                  <button type="button" data-vibe-onclick="selectLobbyDifficulty|s:aGFyZA==" id="lobby-diff-hard" class="px-3 py-2 rounded-xl text-xs font-bold transition bg-white border border-mistral-hairline text-mistral-ink hover:bg-mistral-cream flex items-center gap-1.5 justify-center">
                     <span>Zor</span>
                   </button>
-                  <button type="button" onclick="selectLobbyDifficulty('expert')" id="lobby-diff-expert" class="px-3 py-2 rounded-xl text-xs font-bold transition bg-white border border-mistral-hairline text-mistral-ink hover:bg-mistral-cream flex items-center gap-1.5 justify-center">
+                  <button type="button" data-vibe-onclick="selectLobbyDifficulty|s:ZXhwZXJ0" id="lobby-diff-expert" class="px-3 py-2 rounded-xl text-xs font-bold transition bg-white border border-mistral-hairline text-mistral-ink hover:bg-mistral-cream flex items-center gap-1.5 justify-center">
                     <span>Uzman</span>
                   </button>
                 </div>
               </div>
 
-              <button type="button" onclick="startFromLobbyDifficulty()" class="vibe-btn vibe-btn-primary w-full">
+              <button type="button" data-vibe-onclick="startFromLobbyDifficulty" class="vibe-btn vibe-btn-primary w-full">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 <span>Başlat</span>
               </button>
@@ -144,7 +144,7 @@
                 </div>
               </div>
 
-              <button type="button" onclick="loadFromLobbyId()" class="vibe-btn vibe-btn-secondary w-full">
+              <button type="button" data-vibe-onclick="loadFromLobbyId" class="vibe-btn vibe-btn-secondary w-full">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 <span>Yükle</span>
               </button>
@@ -166,7 +166,7 @@
                 </div>
               </div>
 
-              <button type="button" onclick="startDailyChallenge()" class="vibe-btn vibe-btn-primary w-full">
+              <button type="button" data-vibe-onclick="startDailyChallenge" class="vibe-btn vibe-btn-primary w-full">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 <span>Günün Mücadelesini Başlat</span>
               </button>
@@ -185,7 +185,7 @@
         <div class="max-w-[480px] mx-auto p-3.5 rounded-2xl bg-white border border-mistral-hairline shadow-sm flex items-center justify-between gap-2 text-xs">
           
           <div class="flex items-center gap-2">
-            <button type="button" onclick="returnToLobby()" class="vibe-btn vibe-btn-xs vibe-btn-secondary" title="Oyunu kaydedip ana menüye dön">
+            <button type="button" data-vibe-onclick="returnToLobby" class="vibe-btn vibe-btn-xs vibe-btn-secondary" title="Oyunu kaydedip ana menüye dön">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
               <span>Menü</span>
             </button>
@@ -199,7 +199,7 @@
             <!-- Kronometre & Duraklat Butonu -->
             <div class="flex items-center gap-1.5 font-mono font-bold bg-stone-50 px-2.5 py-1 rounded-xl border border-stone-200">
               <span id="timer-display" class="text-sm">00:00</span>
-              <button type="button" onclick="togglePauseGame()" id="btn-pause-toggle" class="w-6 h-6 rounded-lg hover:bg-stone-200/70 text-mistral-slate flex items-center justify-center transition" title="Duraklat / Devam Et">
+              <button type="button" data-vibe-onclick="togglePauseGame" id="btn-pause-toggle" class="w-6 h-6 rounded-lg hover:bg-stone-200/70 text-mistral-slate flex items-center justify-center transition" title="Duraklat / Devam Et">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
               </button>
             </div>
@@ -231,11 +231,11 @@
                 Tahtadaki sayılar gizlendi. Devam edebilir veya oyunu kaydedip yeni oyun menüsüne dönebilirsiniz.
               </p>
               <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full max-w-xs">
-                <button type="button" onclick="togglePauseGame()" class="vibe-btn vibe-btn-primary w-full">
+                <button type="button" data-vibe-onclick="togglePauseGame" class="vibe-btn vibe-btn-primary w-full">
                   <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                   <span>Devam Et</span>
                 </button>
-                <button type="button" onclick="pauseAndOpenNewGame()" class="vibe-btn vibe-btn-secondary w-full">
+                <button type="button" data-vibe-onclick="pauseAndOpenNewGame" class="vibe-btn vibe-btn-secondary w-full">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                   <span>Yeni Oyun</span>
                 </button>
@@ -246,7 +246,7 @@
           <!-- 2) ARAÇ ÇUBUĞU: GERİ AL - İLERİ AL - SİL - NOT AL - İPUCU (Tahta ile Tuş Takımı Arasında, Metinsiz Sadece Sembol) -->
           <div class="sudoku-action-dock" role="toolbar" aria-label="Oyun Araçları">
             <!-- Geri Al (Undo) -->
-            <button type="button" onclick="actionUndo()" id="btn-undo" class="sudoku-tool-btn" aria-label="Geri Al" title="Geri Al (Ctrl+Z)">
+            <button type="button" data-vibe-onclick="actionUndo" id="btn-undo" class="sudoku-tool-btn" aria-label="Geri Al" title="Geri Al (Ctrl+Z)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 14 4 9l5-5"/>
                 <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>
@@ -254,7 +254,7 @@
             </button>
 
             <!-- İleri Al (Redo) -->
-            <button type="button" onclick="actionRedo()" id="btn-redo" class="sudoku-tool-btn opacity-40" aria-label="İleri Al" title="Geri Alınan Hamleyi İleri Al (Ctrl+Y / Ctrl+Shift+Z)">
+            <button type="button" data-vibe-onclick="actionRedo" id="btn-redo" class="sudoku-tool-btn opacity-40" aria-label="İleri Al" title="Geri Alınan Hamleyi İleri Al (Ctrl+Y / Ctrl+Shift+Z)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m15 14 5-5-5-5"/>
                 <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/>
@@ -262,7 +262,7 @@
             </button>
 
             <!-- Sil (Erase) -->
-            <button type="button" onclick="actionErase()" class="sudoku-tool-btn" aria-label="Sil" title="Hücreyi Temizle (Delete / Backspace)">
+            <button type="button" data-vibe-onclick="actionErase" class="sudoku-tool-btn" aria-label="Sil" title="Hücreyi Temizle (Delete / Backspace)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>
                 <path d="M22 21H7"/>
@@ -271,7 +271,7 @@
             </button>
 
             <!-- Not Al (Pencil Notes) -->
-            <button type="button" onclick="actionToggleNotes()" id="btn-note-mode" class="sudoku-tool-btn" aria-label="Not Al" title="Not Modu Aç / Kapat (N Tuşu)">
+            <button type="button" data-vibe-onclick="actionToggleNotes" id="btn-note-mode" class="sudoku-tool-btn" aria-label="Not Al" title="Not Modu Aç / Kapat (N Tuşu)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
                 <path d="m15 5 4 4"/>
@@ -280,7 +280,7 @@
             </button>
 
             <!-- İpucu (Hint) -->
-            <button type="button" onclick="actionHint()" id="btn-hint" class="sudoku-tool-btn" aria-label="İpucu" title="İpucu Kullan (-150 Puan, H Tuşu)">
+            <button type="button" data-vibe-onclick="actionHint" id="btn-hint" class="sudoku-tool-btn" aria-label="İpucu" title="İpucu Kullan (-150 Puan, H Tuşu)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
                 <path d="M9 18h6"/>
@@ -293,7 +293,7 @@
           <!-- 3) 1-9 DOKUNMATİK TUŞ TAKIMI (9 Seviyeli Renkli Arka Plan Doluluk Göstergeli) -->
           <div class="sudoku-numpad-grid" role="group" aria-label="Rakam Tuş Takımı (1-9)">
             
-    <button type="button" onclick="inputNumber(1)" id="numpad-1" class="sudoku-num-btn" title="1 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:1" id="numpad-1" class="sudoku-num-btn" title="1 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-1" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -308,7 +308,7 @@
       <span class="numpad-digit">1</span>
     </button>
   
-    <button type="button" onclick="inputNumber(2)" id="numpad-2" class="sudoku-num-btn" title="2 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:2" id="numpad-2" class="sudoku-num-btn" title="2 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-2" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -323,7 +323,7 @@
       <span class="numpad-digit">2</span>
     </button>
   
-    <button type="button" onclick="inputNumber(3)" id="numpad-3" class="sudoku-num-btn" title="3 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:3" id="numpad-3" class="sudoku-num-btn" title="3 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-3" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -338,7 +338,7 @@
       <span class="numpad-digit">3</span>
     </button>
   
-    <button type="button" onclick="inputNumber(4)" id="numpad-4" class="sudoku-num-btn" title="4 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:4" id="numpad-4" class="sudoku-num-btn" title="4 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-4" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -353,7 +353,7 @@
       <span class="numpad-digit">4</span>
     </button>
   
-    <button type="button" onclick="inputNumber(5)" id="numpad-5" class="sudoku-num-btn" title="5 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:5" id="numpad-5" class="sudoku-num-btn" title="5 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-5" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -368,7 +368,7 @@
       <span class="numpad-digit">5</span>
     </button>
   
-    <button type="button" onclick="inputNumber(6)" id="numpad-6" class="sudoku-num-btn" title="6 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:6" id="numpad-6" class="sudoku-num-btn" title="6 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-6" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -383,7 +383,7 @@
       <span class="numpad-digit">6</span>
     </button>
   
-    <button type="button" onclick="inputNumber(7)" id="numpad-7" class="sudoku-num-btn" title="7 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:7" id="numpad-7" class="sudoku-num-btn" title="7 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-7" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -398,7 +398,7 @@
       <span class="numpad-digit">7</span>
     </button>
   
-    <button type="button" onclick="inputNumber(8)" id="numpad-8" class="sudoku-num-btn" title="8 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:8" id="numpad-8" class="sudoku-num-btn" title="8 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-8" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -413,7 +413,7 @@
       <span class="numpad-digit">8</span>
     </button>
   
-    <button type="button" onclick="inputNumber(9)" id="numpad-9" class="sudoku-num-btn" title="9 Rakamı">
+    <button type="button" data-vibe-onclick="inputNumber|n:9" id="numpad-9" class="sudoku-num-btn" title="9 Rakamı">
       <div class="numpad-levels-bg" id="levels-bg-9" aria-hidden="true">
         <span class="numpad-level is-filled is-top-level" data-lvl="9"></span>
         <span class="numpad-level is-filled" data-lvl="8"></span>
@@ -485,11 +485,11 @@
           </div>
 
           <div class="flex flex-col sm:flex-row items-center gap-2.5 pt-2">
-            <button type="button" onclick="shareGameLink()" class="vibe-btn vibe-btn-secondary w-full">
+            <button type="button" data-vibe-onclick="shareGameLink" class="vibe-btn vibe-btn-secondary w-full">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               <span>Skoru Paylaş</span>
             </button>
-            <button type="button" onclick="startNextGame()" class="vibe-btn vibe-btn-primary w-full">
+            <button type="button" data-vibe-onclick="startNextGame" class="vibe-btn vibe-btn-primary w-full">
               <span>Sıradaki Bulmaca</span>
             </button>
           </div>
@@ -510,17 +510,17 @@
                 <p class="text-[11px] text-mistral-slate">Günün ortak meydan okuması ve genel sıralama • Gizlilik korumalı</p>
               </div>
             </div>
-            <button type="button" onclick="closeLeaderboardModal()" class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-mistral-slate flex items-center justify-center transition" aria-label="Kapat">
+            <button type="button" data-vibe-onclick="closeLeaderboardModal" class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-mistral-slate flex items-center justify-center transition" aria-label="Kapat">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
 
           <!-- Tab Filtreleri -->
           <div class="flex items-center gap-2 my-4">
-            <button type="button" onclick="renderLeaderboardTab('daily')" id="lb-tab-daily" class="vibe-btn vibe-btn-xs vibe-btn-primary">
+            <button type="button" data-vibe-onclick="renderLeaderboardTab|s:ZGFpbHk=" id="lb-tab-daily" class="vibe-btn vibe-btn-xs vibe-btn-primary">
               Günün Sudokusu (En Hızlı Süre)
             </button>
-            <button type="button" onclick="renderLeaderboardTab('all')" id="lb-tab-all" class="vibe-btn vibe-btn-xs vibe-btn-secondary">
+            <button type="button" data-vibe-onclick="renderLeaderboardTab|s:YWxs" id="lb-tab-all" class="vibe-btn vibe-btn-xs vibe-btn-secondary">
               Genel Sıralama (Puan)
             </button>
           </div>
@@ -553,7 +553,7 @@
               </span>
               <h3 class="text-lg font-bold font-editorial text-mistral-ink">Oyuncu İstatistikleri</h3>
             </div>
-            <button type="button" onclick="closeStatsModal()" class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-mistral-slate flex items-center justify-center transition" aria-label="Kapat">
+            <button type="button" data-vibe-onclick="closeStatsModal" class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 text-mistral-slate flex items-center justify-center transition" aria-label="Kapat">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
