@@ -40,3 +40,7 @@ Mistral AI tasarım sistemine uygun, sıfır dış API bağımlılığıyla çal
 
 Bu proje [VibeCodedApps](https://github.com/melihkarasu/VibeCodedApps) açık kaynak koleksiyonunun bir parçasıdır.
 MIT Lisansı ile lisanslanmıştır.
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.

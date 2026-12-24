@@ -17,6 +17,16 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
 (function() {
   'use strict';
 
+  function isSudokuStandalone() {
+    if (typeof window !== 'undefined' && window.__VIBE_STANDALONE__ === true) return true;
+    if (typeof window !== 'undefined' && window.VibeRuntime && window.VibeRuntime.isStandalone === true) return true;
+    try {
+      const h = (window.location && window.location.hostname) || '';
+      const p = (window.location && window.location.protocol) || '';
+      return p === 'file:' || h.endsWith('.github.io');
+    } catch (_) { return false; }
+  }
+
   // --- 1. SABİTLER VE DEPOLAMA ANAHTARLARI ---
   const STORAGE_ACTIVE_GAME = 'sudoku_active_game_v1';
   const STORAGE_ID_RECORDS = 'sudoku_id_records_v1';
@@ -583,10 +593,10 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
     const btn = document.getElementById('btn-pause-toggle');
     if (gameState.isPaused) {
       if (overlay) overlay.classList.remove('hidden');
-      if (btn) btn.innerHTML = PLAY_ICON_SVG;
+      if (btn) window.vibeSetHTML(btn, PLAY_ICON_SVG);
     } else {
       if (overlay) overlay.classList.add('hidden');
-      if (btn) btn.innerHTML = PAUSE_ICON_SVG;
+      if (btn) window.vibeSetHTML(btn, PAUSE_ICON_SVG);
     }
   }
 
@@ -594,7 +604,7 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
     const overlay = document.getElementById('pause-overlay');
     const btn = document.getElementById('btn-pause-toggle');
     if (overlay) overlay.classList.add('hidden');
-    if (btn) btn.innerHTML = PAUSE_ICON_SVG;
+    if (btn) window.vibeSetHTML(btn, PAUSE_ICON_SVG);
     gameState.isPaused = false;
   }
 
@@ -602,7 +612,7 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
   function renderBoard() {
     const container = document.getElementById('sudoku-board');
     if (!container) return;
-    container.innerHTML = '';
+    container.replaceChildren();
 
     const selectedIdx = gameState.selectedCell;
     const selectedVal = selectedIdx >= 0 ? gameState.board[selectedIdx] : 0;
@@ -1136,8 +1146,8 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
     // 3) Liderlik Tablosuna Ekle (Maskelenmiş Oyuncu)
     recordToLeaderboard(pId, gameState.difficulty, timeSec, finalScore);
 
-    // 4) Monorepo Backend: Günün Sudokusu ise sunucuya bildir
-    if (gameState.difficulty === 'daily') {
+    // 4) Monorepo Backend: Günün Sudokusu ise sunucuya bildir (standalone modda yerel kayıt yeterlidir)
+    if (gameState.difficulty === 'daily' && !isSudokuStandalone()) {
       try {
         fetch('/api/sudoku/daily-complete', {
           method: 'POST',
@@ -1213,9 +1223,9 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
       if (tabDaily) tabDaily.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-mistral-hairline text-mistral-slate hover:text-mistral-ink transition';
     }
 
-    // Monorepo Backend Entegrasyonu: Günün Sudokusu için backend API'sini sorgula
-    if (filterType === 'daily') {
-      container.innerHTML = '<div class="py-8 text-center text-mistral-slate font-mono">Günün liderlik tablosu yükleniyor...</div>';
+    // Monorepo Backend Entegrasyonu: Günün Sudokusu için backend API'sini sorgula (standalone modda yerel liste)
+    if (filterType === 'daily' && !isSudokuStandalone()) {
+      window.vibeSetHTML(container, '<div class="py-8 text-center text-mistral-slate font-mono">Günün liderlik tablosu yükleniyor...</div>');
       try {
         const dateCode = String(gameState.difficulty === 'daily' ? gameState.puzzleId : '').slice(0, 8) || new Date().toISOString().slice(0, 10).replace(/-/g, '');
         const res = await fetch(`/api/sudoku/daily-leaderboard?date=${encodeURIComponent(dateCode)}`);
@@ -1234,10 +1244,10 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
     // Genel Sıralama veya Yerel Geri Dönüş
     const all = getLeaderboard();
     const filtered = filterType === 'daily'
-      ? all.filter(item => item.diff === 'daily')
+      ? all.filter(item => item.diff === 'daily').slice().sort((a, b) => a.time - b.time || b.score - a.score)
       : all;
 
-    renderLeaderboardRows(filtered, -1, null, false);
+    renderLeaderboardRows(filtered, -1, null, filterType === 'daily' && isSudokuStandalone());
   }
 
   function renderLeaderboardRows(rows, userRank, userRecord, isBackendDaily) {
@@ -1247,13 +1257,13 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
     if (!container) return;
 
     if (!rows || rows.length === 0) {
-      container.innerHTML = '<div class="py-8 text-center text-mistral-slate">Bu kategoride henüz liderlik kaydı bulunmuyor.</div>';
+      window.vibeSetHTML(container, '<div class="py-8 text-center text-mistral-slate">Bu kategoride henüz liderlik kaydı bulunmuyor.</div>');
       if (myRankLabel) myRankLabel.innerText = 'Senin Durumun: Henüz dereceniz yok';
       if (myRankScore) myRankScore.innerText = '-';
       return;
     }
 
-    container.innerHTML = rows.map((item, idx) => {
+    window.vibeSetHTML(container, rows.map((item, idx) => {
       const rank = item.rank || (idx + 1);
       const rankBadge = rank === 1 ? '#1' : rank === 2 ? '#2' : rank === 3 ? '#3' : `#${rank}`;
       const isSelf = Boolean(item.isSelf);
@@ -1283,7 +1293,7 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
           </div>
         </div>
       `;
-    }).join('');
+    }).join(''));
 
     // Oyuncunun kendi durumunu güncelle
     if (myRankLabel && myRankScore) {
@@ -1365,9 +1375,9 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
       const records = getIdRecords();
       const keys = Object.keys(records).sort((a,b) => records[b].completedAt - records[a].completedAt);
       if (keys.length === 0) {
-        listEl.innerHTML = '<div class="p-4 text-center text-mistral-slate text-[11px]">Henüz tamamlanan tekil bulmaca kaydı bulunmuyor.</div>';
+        window.vibeSetHTML(listEl, '<div class="p-4 text-center text-mistral-slate text-[11px]">Henüz tamamlanan tekil bulmaca kaydı bulunmuyor.</div>');
       } else {
-        listEl.innerHTML = keys.map(k => {
+        window.vibeSetHTML(listEl, keys.map(k => {
           const item = records[k];
           const diff = escapeHtml((DIFFICULTY_CONFIG[item.difficulty] || {}).name || item.difficulty);
           const safeId = escapeHtml(item.puzzleId);
@@ -1385,7 +1395,7 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
               </div>
             </div>
           `;
-        }).join('');
+        }).join(''));
       }
     }
 
