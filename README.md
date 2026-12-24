@@ -1,8 +1,11 @@
 # 🧩 Sudoku Arena — Akıl & Mantık Oyunu
 
+- **API Source:** İstemci taraflı deterministik Sudoku motoru & LocalStorage skor tablosu (harici API gerekmez)
+
 Mistral AI tasarım sistemine uygun, sıfır dış API bağımlılığıyla çalışan, tohum (seed) tabanlı deterministik ve çevrimdışı Sudoku oyunu.
 
 ## ✨ Öne Çıkan Özellikler
+- **Canlı Demo:** https://melihkarasu.github.io/sudoku-arena/
 
 1. **Sonsuz ve Deterministik Bulmacalar:**
    - 4 standart zorluk seviyesi (*Kolay*, *Orta*, *Zor*, *Uzman*) veya oyuncunun girdiği herhangi bir ID numarası (örn: `#325`, `#1402`).
@@ -39,8 +42,4 @@ Mistral AI tasarım sistemine uygun, sıfır dış API bağımlılığıyla çal
 ## 📜 Lisans & Atıf
 
 Bu proje [VibeCodedApps](https://github.com/melihkarasu/VibeCodedApps) açık kaynak koleksiyonunun bir parçasıdır.
-MIT Lisansı ile lisanslanmıştır.
-
-## Lisans
-
-Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
+[MIT Lisansı](LICENSE) ile lisanslanmıştır.
